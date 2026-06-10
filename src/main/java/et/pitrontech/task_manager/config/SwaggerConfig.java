@@ -15,6 +15,7 @@ import org.springdoc.core.customizers.OperationCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import io.swagger.v3.oas.models.info.*;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
 
 @Configuration
 public class SwaggerConfig {
@@ -22,11 +23,12 @@ public class SwaggerConfig {
     @Bean
     public OpenAPI openApiSpec() {
         return new OpenAPI()
-         .info(new Info()
+                .info(new Info()
                         .title("Task Manager API")
                         .description("A REST API for managing tasks")
-                        .version("1.0.0")
-                ).components(new Components()
+                        .version("1.0.0"))
+                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"))
+                .components(new Components()
                 .addSecuritySchemes("bearerAuth", new SecurityScheme()
                         .type(SecurityScheme.Type.HTTP)
                         .scheme("bearer")
