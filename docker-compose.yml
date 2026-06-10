@@ -2,6 +2,7 @@ services:
   app:
     build: .
     environment:
-      - JWT_SECRET=${JWT_SECRET}
+      - JWT_SECRET=${JWT_SECRET:-default_jwt_secret}
+ 
     ports:
       - 8080:8080
